@@ -1,0 +1,33 @@
+{
+  "name": "Penguin Random House",
+  "key": "penguin_random_house",
+  "base": null,
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -3.0,
+  "rms_target_db": -19.0,
+  "rms_range_db": [-24, -14],
+  "formats": ["wav"],
+  "wav": { "sample_rate": 44100, "bit_depth": 24, "channels": "mono" },
+  "mp3": null,
+  "flac": null,
+  "spacing": {
+    "first_file_start_secs": 2.0,
+    "other_start_secs": 2.0,
+    "end_secs": 2.0,
+    "header_to_text_secs": 1.5,
+    "page_break_secs": 3.0,
+    "before_outro_secs": 4.0
+  },
+  "naming_pattern": "ISBN_001_WAV",
+  "max_file_length_mins": 79,
+  "notes": [
+    "WAV only — PRH Box Folder",
+    "RMS: -24 to -14dB, True Peak -3dB",
+    "Max file 79 mins",
+    "Chapter Metadata required: ChapterMetadata_ISBN",
+    "Include proof report with annotations (fixed, left etc.)",
+    "Credits: Separate with audio ident and AI legal note",
+    "Sample: 5 min [ISBN]_SampleAudioClip",
+    "See PRH Mastering Specifications"
+  ]
+}

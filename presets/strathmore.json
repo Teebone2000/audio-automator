@@ -1,0 +1,1 @@
+{ "name": "Strathmore", "key": "strathmore", "base": "_house_style", "formats": ["wav", "mp3"], "naming_pattern": "001_Book Title", "notes": ["WAV + MP3 — Egnyte", "Credits: Attached"] }

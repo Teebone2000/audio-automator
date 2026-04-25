@@ -1,0 +1,18 @@
+{
+  "name": "Naxos",
+  "key": "naxos",
+  "base": "_house_style",
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "stereo" },
+  "mp3": { "bitrate": 192, "channels": "stereo" },
+  "naming_pattern": "NA#_001",
+  "max_file_length_mins": 13,
+  "notes": [
+    "Stereo output (not mono)",
+    "Track regions: 8-13 min stereo segments",
+    "Upload session files to Naxos FTP: Back_Ups > PRODUCTION > AUDIO_WIP > BACK-UPS",
+    "Email PQ sheet to Sam",
+    "Sample: 4 mins",
+    "Deliver via Naxos FTP"
+  ]
+}

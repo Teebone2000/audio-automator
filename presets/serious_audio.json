@@ -1,0 +1,1 @@
+{ "name": "Serious Audio", "key": "serious_audio", "base": "_house_style", "lufs_target": -21.0, "formats": ["wav"], "mp3": null, "naming_pattern": "001_Book Title", "notes": ["WAV only — OwnCloud", "-21 LUFS", "Credits: Separate"] }

@@ -1,0 +1,41 @@
+{
+  "name": "Brilliance",
+  "key": "brilliance",
+  "base": null,
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -1.0,
+  "rms_target_db": -21.0,
+  "rms_range_db": [-24, -18],
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": { "bitrate": 64, "channels": "mono" },
+  "flac": null,
+  "spacing": {
+    "first_file_start_secs": 1.0,
+    "other_start_secs": 2.0,
+    "end_secs": 3.0,
+    "header_to_text_secs": 1.5,
+    "page_break_secs": 3.0,
+    "before_outro_secs": 4.0
+  },
+  "spacing_notes": "First file: 1 sec before logo. Other files: 2 secs at start.",
+  "naming_pattern": "001_Name_of_Title",
+  "max_file_length_mins": 99,
+  "mp3_id3_tags": {
+    "title": "001 - BookTitle",
+    "artist": "Author",
+    "album": "BookTitle - Performed by Narrator",
+    "genre": "Audiobook",
+    "track": "auto"
+  },
+  "notes": [
+    "RMS: -24 to -18, Peak -2dB (TP no higher than -1dB)",
+    "MP3 at 64kbps",
+    "Add Sonic logo at the start",
+    "Add End Statement at end (titles with no outro recorded)",
+    "Max file length 99 mins",
+    "ID3 tags required on MP3: see mp3_id3_tags in this preset",
+    "Sample: maximum 5 mins from Chapter 1 (include Brilliance intro)",
+    "Deliver via EasyShare"
+  ]
+}

@@ -1,0 +1,8 @@
+venv/
+*.wav
+*.mp3
+*.aiff
+jobs/*/output/
+jobs/*/manifest.json
+__pycache__/
+*.pyc

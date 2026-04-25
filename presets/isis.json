@@ -1,0 +1,29 @@
+{
+  "name": "ISIS",
+  "key": "isis",
+  "base": null,
+  "lufs_target": -18.0,
+  "lufs_tolerance": 1.0,
+  "peak_ceiling_dbtp": -1.0,
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": { "bitrate": 80, "channels": "mono" },
+  "flac": null,
+  "spacing": {
+    "first_file_start_secs": 2.0,
+    "other_start_secs": 2.0,
+    "end_secs": 2.0,
+    "after_intro_credits_secs": 4.0,
+    "before_outro_credits_secs": 4.0,
+    "header_to_text_secs": 1.5,
+    "page_break_secs": 3.0
+  },
+  "naming_pattern": "001_Prologue_Title_of_Book",
+  "naming_notes": "e.g. 001_Prologue_Title_of_Book, 002_Part1_Chapter1_Title_of_Book. For multiple epilogues: 014_Epiloguea_Title, 015_Epilogueb_Title",
+  "max_file_length_mins": null,
+  "notes": [
+    "WAV 16bit + MP3 at 80kbps",
+    "4 secs after intro credits and before outro credits",
+    "For sequential epilogues/sections: use a, b suffix e.g. 014_Epiloguea_Title"
+  ]
+}

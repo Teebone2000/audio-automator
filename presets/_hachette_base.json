@@ -1,0 +1,22 @@
+{
+  "name": "Hachette Base",
+  "key": "_hachette_base",
+  "base": "_house_style",
+  "description": "Shared spec for all Hachette imprints: Headline, Hodder, Little Brown, Octopus, Orion, Quercus",
+  "lufs_target": -20.0,
+  "lufs_tolerance": 1.0,
+  "peak_ceiling_dbtp": -1.0,
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": { "bitrate": 192, "channels": "mono" },
+  "naming_pattern": "ISBN_001_BookTitle",
+  "naming_notes": "No spaces in filename",
+  "max_file_length_mins": 119,
+  "notes": [
+    "Levels approx -20 LUFS",
+    "Max file length 119 mins",
+    "If Raising Readers audio appears in text, include on penultimate file before outro credits",
+    "Sample: 3 mins via WeTransfer",
+    "Deliver via Telescope Uploader"
+  ]
+}

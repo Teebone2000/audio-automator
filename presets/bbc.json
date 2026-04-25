@@ -1,0 +1,13 @@
+{
+  "name": "BBC",
+  "key": "bbc",
+  "base": "_house_style",
+  "formats": ["wav"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": null,
+  "naming_pattern": "001_Book Title",
+  "notes": [
+    "WAV only — deliver via WeTransfer",
+    "Credits: Attached"
+  ]
+}

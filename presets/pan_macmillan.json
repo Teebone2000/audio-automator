@@ -1,0 +1,32 @@
+{
+  "name": "Pan Macmillan",
+  "key": "pan_macmillan",
+  "base": null,
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -1.0,
+  "rms_target_db": -16.0,
+  "rms_range_db": [-24, -16],
+  "formats": ["wav"],
+  "wav": { "sample_rate": 44100, "bit_depth": 24, "channels": "mono" },
+  "mp3": null,
+  "flac": null,
+  "spacing": {
+    "first_file_start_secs": 1.0,
+    "other_start_secs": 1.0,
+    "end_secs": 2.0,
+    "header_to_text_secs": 1.5,
+    "page_break_secs": 3.0,
+    "before_outro_secs": 4.0
+  },
+  "naming_pattern": "ISBN_001_WAV",
+  "max_file_length_mins": 78,
+  "notes": [
+    "WAV only — Google Drive",
+    "RMS: -16dB recommended (no lower than -24dB), True Peak -1dB",
+    "Max file length 78 mins",
+    "Metadata sheet required: CS2_Template_Chapter_Metadata_ISBN.xlsx",
+    "Every section as separate track, timestamps in seconds only",
+    "Sample: 5-10 mins",
+    "Credits: Separate"
+  ]
+}

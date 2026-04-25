@@ -1,0 +1,32 @@
+{
+  "name": "Audible UK",
+  "key": "audible_uk",
+  "base": null,
+  "lufs_target": -23.0,
+  "lufs_tolerance": 1.0,
+  "peak_ceiling_dbtp": -3.0,
+  "formats": ["wav"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": null,
+  "flac": null,
+  "spacing": {
+    "first_file_start_secs": 0.5,
+    "other_start_secs": 0.5,
+    "end_secs": 3.5,
+    "header_to_text_secs": 2.5,
+    "page_break_secs": 3.0,
+    "before_outro_secs": 4.0
+  },
+  "naming_pattern": "bk_adbl_XXXXXX_rev1_s1b",
+  "naming_notes": "Under 12hrs: bk_adbl_000677_rev1_s1b. Naming changes for titles over 12hrs — check Audible Production Guidelines.",
+  "max_file_length_mins": null,
+  "notes": [
+    "WAV only",
+    "Sample: 1-5 mins as WAV",
+    "Credits: Attached",
+    "Complete the Table of Contents sheet",
+    "Check the Audible Checklist",
+    "Give runtime in minutes",
+    "Naming convention changes for titles over 12 hours"
+  ]
+}

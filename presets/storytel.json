@@ -1,0 +1,26 @@
+{
+  "name": "Storytel",
+  "key": "storytel",
+  "base": "_house_style",
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -1.0,
+  "rms_target_db": -17.0,
+  "rms_range_db": [-18, -16],
+  "chain_overrides": {
+    "no_hard_compression": true,
+    "no_limiting": true
+  },
+  "formats": ["wav"],
+  "wav": { "sample_rate": 44100, "bit_depth": 24, "channels": "mono" },
+  "mp3": null,
+  "naming_pattern": "ISBN_001",
+  "max_file_length_mins": null,
+  "notes": [
+    "WAV only — Astrid platform",
+    "RMS: -18 to -16dB — NO hard compression, NO limiting",
+    "Add Storytel sound logo at beginning AND end",
+    "Logo order: Logosound > Intro credits ... Final credits > Logosound",
+    "No max file length",
+    "Credits: Attached"
+  ]
+}

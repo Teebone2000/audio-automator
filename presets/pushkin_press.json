@@ -1,0 +1,20 @@
+{
+  "name": "Pushkin Press",
+  "key": "pushkin_press",
+  "base": "_house_style",
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -1.0,
+  "rms_target_db": -19.0,
+  "rms_range_db": [-24, -14],
+  "formats": ["wav", "mp3"],
+  "naming_pattern": "01_BookTitle_Section",
+  "naming_notes": "No spaces. e.g. 01_BookTitle_Chapter1",
+  "max_file_length_mins": 60,
+  "notes": [
+    "RMS: -24dB to -14dB, True Peak -1dB",
+    "Max file length 60 mins",
+    "All sections on separate files (including intro, outro, dedication etc.)",
+    "Credits: Separate",
+    "Deliver via OwnCloud QC Masters folder"
+  ]
+}

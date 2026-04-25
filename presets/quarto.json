@@ -1,0 +1,14 @@
+{
+  "name": "Quarto",
+  "key": "quarto",
+  "base": "_house_style",
+  "formats": ["wav", "mp3"],
+  "naming_pattern": "001_BookTitle_Section",
+  "naming_notes": "e.g. 001_BookwithTitle_chapter1. Credits labelled 'Quarto intro' and 'Quarto outro'",
+  "notes": [
+    "WAV + MP3 — OwnCloud",
+    "Also render entire project as ONE combined MP3 file",
+    "Credits: Separate (labelled 'Quarto intro' and 'Quarto outro')",
+    "Sample: 5 mins"
+  ]
+}

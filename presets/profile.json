@@ -1,0 +1,1 @@
+{ "name": "Profile", "key": "profile", "base": "_house_style", "formats": ["wav", "mp3"], "naming_pattern": "ISBN_001_BookTitle", "naming_notes": "No spaces", "notes": ["WAV + MP3 — OwnCloud QC Masters folder", "Credits: Attached", "Sample: 3 mins"] }

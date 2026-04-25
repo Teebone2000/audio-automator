@@ -1,0 +1,1 @@
+{ "name": "Little, Brown (Hachette)", "key": "little_brown", "base": "_hachette_base", "naming_pattern": "ISBN_001_WAV", "notes": ["Levels approx -20 LUFS", "Max file length 119 mins", "If Raising Readers audio in text, include on penultimate file before outro credits", "Deliver via OwnCloud"] }

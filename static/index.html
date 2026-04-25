@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Automator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Audio Automator</h1>
+    <span class="subtitle">Batch audiobook processing</span>
+  </header>
+
+  <div class="columns">
+    <!-- Left: Config -->
+    <div class="col col-left">
+      <section>
+        <label>Job Name</label>
+        <input type="text" id="jobName" placeholder="e.g. The Great Gatsby" v-model="jobName">
+      </section>
+
+      <section>
+        <label>Publisher</label>
+        <select id="publisher" v-model="selectedPreset" @change="onPresetChange">
+          <option value="">— Select publisher —</option>
+          <option v-for="p in presets" :key="p.key" :value="p.key">{{ p.name }}</option>
+        </select>
+      </section>
+
+      <section>
+        <label>Book Title (for file naming)</label>
+        <input type="text" id="bookTitle" placeholder="Book_Title" v-model="bookTitle">
+      </section>
+
+      <section>
+        <label>Room Tone</label>
+        <select id="roomTone" v-model="selectedRoomTone">
+          <option value="">None</option>
+          <option v-for="rt in roomToneFiles" :key="rt.name" :value="rt.path">{{ rt.name }}</option>
+        </select>
+      </section>
+
+      <section>
+        <label>Files (drag & drop WAV/AIFF/MP3)</label>
+        <div class="drop-zone" @dragover.prevent @drop="onDrop" @click="document.getElementById('fileInput').click()">
+          <span v-if="files.length === 0">Drop files here or click to browse</span>
+          <span v-else>{{ files.length }} file(s) loaded</span>
+        </div>
+        <input type="file" id="fileInput" multiple accept=".wav,.aiff,.aif,.mp3" @change="onFileSelect" style="display:none">
+        <ul class="file-list" v-if="files.length > 0">
+          <li v-for="(f, i) in files" :key="i" class="file-item">
+            <span class="file-name">{{ f.name }}</span>
+            <span class="file-size">{{ (f.size / 1024 / 1024).toFixed(1) }} MB</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Centre: Processing -->
+    <div class="col col-centre">
+      <section>
+        <label>Delivery Spec</label>
+        <div class="spec-box" v-if="currentPreset">
+          <div class="spec-row"><span>LUFS Target</span><span>{{ currentPreset.lufs_target ?? 'RMS-based' }}</span></div>
+          <div class="spec-row"><span>Peak Ceiling</span><span>{{ currentPreset.peak_ceiling_dbtp ?? '-' }} dBTP</span></div>
+          <div class="spec-row"><span>Formats</span><span>{{ (currentPreset.formats || []).join(', ') }}</span></div>
+          <div class="spec-row"><span>Sample Rate</span><span>{{ currentPreset.wav?.sample_rate ?? '-' }} Hz</span></div>
+          <div class="spec-row"><span>Bit Depth</span><span>{{ currentPreset.wav?.bit_depth ?? '-' }}-bit</span></div>
+          <div class="spec-row"><span>Max Length</span><span>{{ currentPreset.max_file_length_mins ?? 'No limit' }} min</span></div>
+          <div class="spec-notes" v-if="currentPreset.notes">
+            <div v-for="n in currentPreset.notes" class="note">{{ n }}</div>
+          </div>
+        </div>
+        <div class="spec-box dim" v-else>Select a publisher to see delivery spec</div>
+      </section>
+
+      <section>
+        <label>Preview</label>
+        <div class="preview-controls">
+          <select v-model="previewFileIdx" :disabled="files.length === 0">
+            <option v-for="(f, i) in files" :key="i" :value="i">{{ f.name }}</option>
+          </select>
+          <input type="number" v-model.number="previewStart" placeholder="Start (s)" min="0" style="width:80px">
+          <input type="number" v-model.number="previewDuration" placeholder="Dur (s)" min="1" max="120" style="width:80px">
+          <button @click="doPreview" :disabled="!canPreview" class="btn">Preview</button>
+        </div>
+        <audio id="previewPlayer" :src="previewUrl" controls style="width:100%;margin-top:8px"></audio>
+      </section>
+    </div>
+
+    <!-- Right: Batch -->
+    <div class="col col-right">
+      <section>
+        <label>Batch Control</label>
+        <button @click="startBatch" :disabled="!canProcess" class="btn btn-primary">
+          {{ processing ? 'Processing...' : 'Engage Batch' }}
+        </button>
+      </section>
+
+      <section v-if="currentPreset">
+        <label>Spacing</label>
+        <div class="spec-box">
+          <div class="spec-row"><span>First file start</span><span>{{ currentPreset.spacing?.first_file_start_secs ?? '-' }}s</span></div>
+          <div class="spec-row"><span>Other file start</span><span>{{ currentPreset.spacing?.other_start_secs ?? '-' }}s</span></div>
+          <div class="spec-row"><span>End</span><span>{{ currentPreset.spacing?.end_secs ?? '-' }}s</span></div>
+        </div>
+      </section>
+
+      <section>
+        <label>Naming Pattern</label>
+        <div class="spec-box dim" v-if="currentPreset">{{ currentPreset.naming_pattern ?? '001_Audio' }}</div>
+        <div class="spec-box dim" v-else>Select publisher</div>
+      </section>
+
+      <section v-if="manifest">
+        <label>Last Run</label>
+        <div class="spec-box">
+          <div class="spec-row"><span>Files OK</span><span class="ok">{{ manifest.total_ok }}</span></div>
+          <div class="spec-row"><span>Errors</span><span class="err" v-if="manifest.total_err > 0">{{ manifest.total_err }}</span><span v-else>0</span></div>
+          <div class="spec-row"><span>Duration</span><span>{{ (manifest.total_duration_hours || 0).toFixed(1) }} hrs</span></div>
+          <div class="spec-row"><span>Elapsed</span><span>{{ manifest.elapsed_secs }}s</span></div>
+        </div>
+      </section>
+
+      <div class="log" v-if="log.length > 0">
+        <div v-for="entry in log" :key="entry.t">{{ entry.t }} {{ entry.m }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

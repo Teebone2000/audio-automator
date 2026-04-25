@@ -1,0 +1,13 @@
+{
+  "name": "Audible US",
+  "key": "audible_us",
+  "base": "audible_uk",
+  "naming_notes": "Under 12hrs: bk_adbl_000677_rev1_s1b. Naming changes for titles over 12hrs — check Audible US Production Guidelines.",
+  "notes": [
+    "WAV only — Audible US FTP",
+    "Attach opening and closing credits to first and last tracks",
+    "Complete the Table of Contents sheet",
+    "Remember 'Audio Track' formatting: bk# vs or#",
+    "Naming convention changes for titles over 12 hours"
+  ]
+}

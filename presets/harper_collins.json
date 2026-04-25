@@ -1,0 +1,25 @@
+{
+  "name": "Harper Collins",
+  "key": "harper_collins",
+  "base": "_house_style",
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -1.0,
+  "rms_target_db": -19.0,
+  "rms_range_db": [-24, -14],
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": { "bitrate": 192, "channels": "mono" },
+  "naming_pattern": "ISBN_001_WAV",
+  "naming_notes": "ISBN_001_WAV / ISBN_001_MP3. Folder: ISBN and Title. No special characters (! # $ % & ' @ ^ ` ~ + , . ; = )",
+  "max_file_length_mins": 79,
+  "notes": [
+    "RMS: -24 to -14, True Peak -1dB (no lower than -6dB)",
+    "Max file runtime 79 mins",
+    "Include HC Table of Contents named ISBN_Title_CLM",
+    "Chapter names must match print/ebook and be consumer friendly",
+    "Good: 'Opening Credits', 'Chapter 1'. Avoid: 'HarperIntro', 'Ch01', 'Chapter 01'",
+    "If chapter has a name, include it e.g. '5. Urban Legend'",
+    "Sample: 3 Mins (ISBN_sample.wav) — deliver via FTP",
+    "Credits: Separate"
+  ]
+}

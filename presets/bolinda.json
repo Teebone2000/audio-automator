@@ -1,0 +1,14 @@
+{
+  "name": "Bolinda",
+  "key": "bolinda",
+  "base": "_house_style",
+  "formats": ["flac"],
+  "wav": null,
+  "mp3": null,
+  "flac": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "naming_pattern": "001_Book Title",
+  "notes": [
+    "FLAC only — Bolinda Dropbox",
+    "Credits: Attached"
+  ]
+}

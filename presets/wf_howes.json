@@ -1,0 +1,20 @@
+{
+  "name": "W. F. Howes",
+  "key": "wf_howes",
+  "base": "_house_style",
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3_variants": [
+    { "bitrate": 192, "channels": "mono", "suffix": "_192" },
+    { "bitrate": 96, "channels": "mono", "suffix": "_96" }
+  ],
+  "naming_pattern": "002_Sweet_Fruit_Sour_Land_Ch001",
+  "naming_notes": "Format: BookTitle_ChapterRef e.g. 002_Sweet_Fruit_Sour_Land_Ch001",
+  "max_file_length_mins": 78,
+  "notes": [
+    "WAV + TWO MP3 versions: 192kbps AND 96kbps",
+    "Max file 78 mins — split with a, b suffix if exceeded",
+    "Deliver via W. F. Howes FTP",
+    "Credits: Attached"
+  ]
+}

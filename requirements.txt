@@ -1,0 +1,7 @@
+flask>=3.0
+pedalboard>=0.9
+soundfile>=0.12
+sounddevice>=0.4
+pyloudnorm>=0.1
+pydub>=0.25
+numpy>=1.24

@@ -1,0 +1,15 @@
+{
+  "name": "SAGA Egmont",
+  "key": "saga_egmont",
+  "base": "_house_style",
+  "formats": ["wav"],
+  "mp3": null,
+  "naming_pattern": "001_Book Title",
+  "naming_notes": "Everything before first chapter = one file named '000'. Then 001, 002, 003 etc. Everything after last chapter = one file numbered sequentially.",
+  "notes": [
+    "WAV only — FTP (upload twice with 'compare')",
+    "Pre-chapter content goes in file '000'",
+    "Post-chapter content numbered sequentially after last chapter",
+    "See full guidelines: 'Delivery of audiobooks to SAGA Egmont'"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Canongate",
+  "key": "canongate",
+  "base": null,
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -3.0,
+  "rms_target_db": -19.0,
+  "rms_range_db": [-24, -14],
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": { "bitrate": 192, "channels": "mono" },
+  "flac": null,
+  "spacing": {
+    "first_file_start_secs": 1.0,
+    "other_start_secs": 1.0,
+    "end_secs": 5.0,
+    "header_to_text_secs": 2.0,
+    "page_break_secs": 3.0,
+    "before_outro_secs": 4.0
+  },
+  "naming_pattern": "ISBN_001_WAV",
+  "naming_notes": "ISBN_001_WAV / ISBN_001_MP3. Include metadata on each file.",
+  "max_file_length_mins": 75,
+  "notes": [
+    "RMS: -24dB to -14dB, True Peak -3dB",
+    "Max file length 75 mins",
+    "Bolinda credits: separate files in WAV and MP3 (ISBN_BolindaCredits_Intro_MP3 etc.)",
+    "Complete ToC — 'Length' column timestamps must be in seconds (not h:m:s)",
+    "Sample: 2-3 min WAV/MP3 including metadata tags",
+    "Deliver via Canongate FTP"
+  ]
+}

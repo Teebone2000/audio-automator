@@ -1,0 +1,32 @@
+{
+  "name": "ACX",
+  "key": "acx",
+  "base": null,
+  "lufs_target": -23.0,
+  "lufs_tolerance": 1.0,
+  "peak_ceiling_dbtp": -3.0,
+  "rms_target_db": null,
+  "rms_range_db": null,
+  "noise_floor_db": -60.0,
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": { "bitrate": 192, "channels": "mono" },
+  "flac": null,
+  "spacing": {
+    "first_file_start_secs": 0.5,
+    "other_start_secs": 0.5,
+    "end_secs": 3.5,
+    "header_to_text_secs": 2.5,
+    "page_break_secs": 3.0,
+    "before_outro_secs": 4.0
+  },
+  "naming_pattern": "001_BookTitle_Intro_Credits",
+  "naming_notes": "e.g. 001_BookTitle_Intro_Credits, 002_BookTitle_Part1_Chapter1",
+  "max_file_length_mins": null,
+  "notes": [
+    "Peak values no higher than -3dB",
+    "Noise floor must be below -60dB",
+    "WAV + MP3 delivery",
+    "See https://www.acx.com/help/acx-audio-submission-requirements/201456300"
+  ]
+}

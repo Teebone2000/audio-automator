@@ -1,0 +1,13 @@
+{
+  "name": "AA",
+  "key": "aa",
+  "base": "_house_style",
+  "formats": ["mp3"],
+  "wav": null,
+  "mp3": { "bitrate": 192, "channels": "mono" },
+  "naming_pattern": "001_BookTitle",
+  "notes": [
+    "MP3 only — no WAV delivery",
+    "Include runtime in minutes in delivery note"
+  ]
+}

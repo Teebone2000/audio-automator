@@ -1,0 +1,24 @@
+{
+  "name": "Bloomsbury",
+  "key": "bloomsbury",
+  "base": "_house_style",
+  "lufs_target": null,
+  "peak_ceiling_dbtp": -1.5,
+  "rms_target_db": -19.0,
+  "rms_range_db": [-24, -14],
+  "formats": ["wav", "mp3"],
+  "wav": { "sample_rate": 44100, "bit_depth": 16, "channels": "mono" },
+  "mp3": { "bitrate": 192, "channels": "mono" },
+  "naming_pattern": "001_Section",
+  "naming_notes": "e.g. 001_chapter1. All sections on ToC to be separate files.",
+  "max_file_length_mins": 79,
+  "notes": [
+    "True Peak -1.5dB",
+    "RMS target: -24dB to -14dB",
+    "Max file length 79 mins — split if exceeded",
+    "All sections on ToC must be separate files",
+    "Add file number (001, 002 etc.) to metadata on MP3 files",
+    "CoreSource ToC filename: Title_HierarchyChapterMetadata_YYYYMMDD",
+    "Sample: 5 mins MP3"
+  ]
+}
