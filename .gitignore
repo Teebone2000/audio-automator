@@ -6,3 +6,4 @@ jobs/*/output/
 jobs/*/manifest.json
 __pycache__/
 *.pyc
+jobs/
